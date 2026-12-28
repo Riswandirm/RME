@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5c842">
+  <meta name="description" content="Dashboard klinik Riswandi untuk mengelola daftar dan formulir pasien.">
+  <title>Riswandi — Dashboard Klinik</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Navigasi utama">
+      <a class="brand" href="#home" aria-label="Riswandi, ke halaman utama">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 5v22M5 16h22"/></svg></span>
+        <span class="brand-name">riswandi<span>.</span><small>CARE DASHBOARD</small></span>
+      </a>
+      <div class="workspace-label">MENU UTAMA</div>
+      <nav class="side-nav">
+        <a class="nav-link active" href="#home"><span class="nav-icon" aria-hidden="true">⌂</span>Ringkasan</a>
+        <a class="nav-link" href="#patients"><span class="nav-icon" aria-hidden="true">▤</span>Data pasien</a>
+        <a class="nav-link" href="#patient-form"><span class="nav-icon" aria-hidden="true">＋</span>Formulir pasien</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-note"><span class="note-icon" aria-hidden="true">✦</span><p><strong>Ruang perawatan</strong><br>Pelayanan yang hangat dimulai dari perhatian kecil.</p></div>
+        <div class="profile"><div class="avatar">R</div><div><strong>Riswandi</strong><small>Administrator</small></div><span class="profile-dots" aria-hidden="true">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main-content" id="home">
+      <header class="topbar">
+        <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Buka atau tutup navigasi" aria-expanded="false"><span></span><span></span><span></span></button>
+        <div class="breadcrumb">Workspace <span>/</span> <strong>Ringkasan</strong></div>
+        <div class="topbar-right"><span class="today-label" id="today-label"></span><div class="top-avatar" aria-label="Profil Riswandi">R</div></div>
+      </header>
+
+      <section class="welcome-row" aria-labelledby="page-title">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> DASHBOARD KLINIK</p>
+          <h1 id="page-title">Selamat datang, Riswandi <span class="wave">✳</span></h1>
+          <p class="welcome-copy">Ringkasan layanan dan data pasien Anda hari ini.</p>
+        </div>
+        <a class="primary-button" href="#patient-form"><span aria-hidden="true">＋</span> Pasien baru</a>
+      </section>
+
+      <section class="stats-grid" aria-label="Ringkasan data pasien">
+        <article class="stat-card stat-highlight">
+          <div class="stat-top"><span>Total pasien</span><span class="stat-symbol" aria-hidden="true">♙</span></div>
+          <div class="stat-value" id="total-patients">—</div>
+          <div class="stat-foot"><span class="trend-pill">● Aktif</span><span>tercatat di sesi ini</span></div>
+          <div class="stat-decoration" aria-hidden="true"></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Kunjungan hari ini</span><span class="stat-symbol soft" aria-hidden="true">◷</span></div>
+          <div class="stat-value" id="today-visits">—</div>
+          <div class="stat-foot"><span class="stat-caption">Jadwal layanan</span></div>
+        </article>
+        <article class="stat-card">
+          <div class="stat-top"><span>Pasien baru</span><span class="stat-symbol soft" aria-hidden="true">＋</span></div>
+          <div class="stat-value" id="new-patients">—</div>
+          <div class="stat-foot"><span class="stat-caption">Ditambahkan hari ini</span></div>
+        </article>
+      </section>
+
+      <div class="content-grid">
+        <section class="panel patients-panel" id="patients" aria-labelledby="patients-title">
+          <div class="panel-heading">
+            <div><p class="eyebrow">CATATAN LAYANAN</p><h2 id="patients-title">Daftar pasien</h2></div>
+            <span class="record-count" id="record-count">0 data</span>
+          </div>
+          <div class="table-toolbar">
+            <label class="search-box"><span aria-hidden="true">⌕</span><input id="patient-search" type="search" placeholder="Cari nama atau layanan..." autocomplete="off" aria-label="Cari pasien"></label>
+            <span class="table-date" id="table-date"></span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Nama pasien</th><th>Layanan</th><th>Tanggal</th><th>Status</th></tr></thead>
+              <tbody id="patient-rows"></tbody>
+            </table>
+            <div class="empty-state" id="empty-state" hidden><span aria-hidden="true">⌕</span><strong>Belum ada data yang cocok</strong><p>Coba kata kunci lain atau tambahkan pasien baru.</p></div>
+          </div>
+          <p class="table-footnote"><span aria-hidden="true">ⓘ</span> Data contoh bersifat fiktif dan hanya tersimpan sementara di halaman ini.</p>
+        </section>
+
+        <section class="panel form-panel" id="patient-form" aria-labelledby="form-title">
+          <div class="panel-heading form-heading">
+            <div><p class="eyebrow">FORMULIR</p><h2 id="form-title">Pasien baru</h2></div>
+            <span class="form-icon" aria-hidden="true">＋</span>
+          </div>
+          <p class="form-intro">Lengkapi informasi dasar untuk mencatat kunjungan.</p>
+          <form id="patient-entry-form">
+            <label class="field-label" for="patient-name">Nama lengkap <span>*</span></label>
+            <input class="text-field" id="patient-name" name="name" type="text" placeholder="Contoh: Nama Pasien" maxlength="80" required autocomplete="name">
+            <div class="field-row">
+              <div><label class="field-label" for="patient-gender">Jenis kelamin <span>*</span></label><select class="text-field" id="patient-gender" name="gender" required><option value="">Pilih</option><option value="Perempuan">Perempuan</option><option value="Laki-laki">Laki-laki</option><option value="Tidak disebutkan">Tidak disebutkan</option></select></div>
+              <div><label class="field-label" for="patient-date">Tanggal kunjungan <span>*</span></label><input class="text-field" id="patient-date" name="date" type="date" required></div>
+            </div>
+            <label class="field-label" for="patient-service">Jenis layanan <span>*</span></label>
+            <select class="text-field" id="patient-service" name="service" required><option value="">Pilih layanan</option><option>Konsultasi umum</option><option>Pemeriksaan rutin</option><option>Konsultasi gigi</option><option>Kontrol kesehatan</option><option>Layanan lainnya</option></select>
+            <label class="field-label" for="patient-phone">Nomor telepon <span>*</span></label>
+            <input class="text-field" id="patient-phone" name="phone" type="tel" placeholder="08xx xxxx xxxx" maxlength="20" required autocomplete="tel">
+            <label class="field-label" for="patient-note">Catatan singkat <span class="optional">(opsional)</span></label>
+            <textarea class="text-field note-field" id="patient-note" name="note" rows="3" maxlength="240" placeholder="Tambahkan catatan seperlunya"></textarea>
+            <button class="submit-button" type="submit">Simpan data pasien <span aria-hidden="true">→</span></button>
+            <p class="privacy-note"><span aria-hidden="true">♢</span> Prototipe ini tidak mengirim atau menyimpan data ke server. Jangan masukkan data pasien sebenarnya.</p>
+          </form>
+        </section>
+      </div>
+      <footer class="page-footer"><span>© <span id="current-year"></span> Riswandi Care</span><span>Dibuat dengan perhatian <span class="footer-heart">♥</span></span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
